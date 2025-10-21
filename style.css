@@ -1,0 +1,174 @@
+/* === Global Reset === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* === Body Background === */
+body {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 50px;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* === Title === */
+h1 {
+  font-size: 2rem;
+  margin-bottom: 25px;
+  background: linear-gradient(90deg, #00ffff, #ff00ff, #00ff00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+  letter-spacing: 2px;
+}
+
+/* === Input Field === */
+#todo-input {
+  width: 280px;
+  padding: 12px;
+  border: none;
+  outline: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 16px;
+  transition: 0.3s ease;
+}
+
+#todo-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+#todo-input:focus {
+  box-shadow: 0 0 8px #00ffff;
+}
+
+/* === Add Button === */
+#add-btn {
+  margin-left: 10px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #00ffff, #ff00ff, #00ff00);
+  background-size: 300% 300%;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+  animation: rgbMove 3s linear infinite;
+}
+
+#add-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+}
+
+/* === RGB Animation === */
+@keyframes rgbMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* === Todo List Container === */
+#todo-list {
+  list-style: none;
+  width: 90%;
+  max-width: 420px;
+  margin-top: 30px;
+  padding: 0;
+}
+
+/* === Todo Item === */
+#todo-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 10px 15px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: 0.3s ease;
+  animation: fadeIn 0.4s ease;
+}
+
+/* === Fade-in Animation for New Tasks === */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#todo-list li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+}
+
+/* === Checkbox === */
+#todo-list input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #00ffff;
+  cursor: pointer;
+}
+
+/* === Todo Text === */
+#todo-list li span {
+  flex: 1;
+  margin: 0 10px;
+  word-wrap: break-word;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* === Glow & Line-through for Completed === */
+#todo-list li span.completed {
+  text-decoration: line-through;
+  opacity: 0.7;
+  color: #00ffff;
+  text-shadow: 0 0 8px #00ffff;
+}
+
+/* === Delete Button === */
+#todo-list button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #ff0055;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#todo-list button:hover {
+  background: #ff3366;
+  transform: scale(1.1);
+}
+
+/* === Responsive === */
+@media (max-width: 500px) {
+  #todo-input {
+    width: 200px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+}
